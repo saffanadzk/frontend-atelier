@@ -129,7 +129,7 @@ export default function HeroArticle({ article, companionArticles = [] }: HeroArt
 
             {/* Bottom Status / Ethos kicker */}
             <div className="pt-6 border-t border-[#E2DFD6] flex items-center justify-between text-[10px] uppercase tracking-[0.25em] text-[#A8A49C]">
-              <span>ATELIER Archive Vol. 01</span>
+              <span>SASANA RUPA Archive Vol. 01</span>
               <span>Updated Weekly</span>
             </div>
 

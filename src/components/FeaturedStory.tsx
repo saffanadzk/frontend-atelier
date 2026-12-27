@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import TiltImage from './TiltImage';
 import { Article } from '@/types';
 
 interface FeaturedStoryProps {
@@ -47,14 +48,9 @@ export default function FeaturedStory({ article }: FeaturedStoryProps) {
         <div className="lg:col-span-7 space-y-4">
           <Link href={`/articles/${article.slug}`} className="block group">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ECEAE2]" style={{ position: 'relative' }}>
-              <Image
-                src={article.image_url}
+                <TiltImage
+                src="/feature.jpg"
                 alt={article.image_alt || article.title}
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
               />
             </div>
           </Link>

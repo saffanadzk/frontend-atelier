@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -16,7 +16,17 @@ export default function Header({ config }: HeaderProps) {
   const { user, logout, isStaff } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const isHome = pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
+  const hidden = isHome && !scrolled;
   // sembunyi header login
   if (pathname === '/login' || pathname === '/register') {
     return null;
@@ -25,7 +35,11 @@ export default function Header({ config }: HeaderProps) {
   return (
     <>
       {/* ATELIER Floating Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#F6F4EE]/95 backdrop-blur-md border-b border-[#E2DFD6] transition-all">
+                  <header
+        className={`${isHome ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 bg-[#F6F4EE]/95 backdrop-blur-md border-b border-[#E2DFD6] transition-opacity duration-500 ${
+          hidden ? 'md:opacity-0 md:hover:opacity-100 md:focus-within:opacity-100' : ''
+        }`}
+      >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
           
           {/* ZONE 1 (LEFT): Minimalist Two-Line Menu Trigger (Exact User Mockup Reference) */}
@@ -49,7 +63,7 @@ export default function Header({ config }: HeaderProps) {
           <div className="text-center">
             <Link href="/" className="inline-block group">
               <span className="font-serif text-xl sm:text-2xl tracking-[0.35em] text-[#161514] uppercase font-normal block transition-opacity group-hover:opacity-80">
-                A T E L I E R
+                SASANA &nbsp; RUPA
               </span>
               <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-[#7A766F] block mt-0.5 font-light">
                 Architecture & Design Review
@@ -183,7 +197,7 @@ export default function Header({ config }: HeaderProps) {
             {/* Top drawer close button */}
             <div className="flex items-center justify-between pb-8 border-b border-[#E2DFD6]">
               <span className="watershedd-sub text-[#8F725A]">
-                ATELIER Editorial Index
+                SASANA RUPA Editorial Index
               </span>
               <button
                 onClick={() => setMenuOpen(false)}

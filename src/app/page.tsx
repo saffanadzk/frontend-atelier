@@ -4,6 +4,8 @@ import { getCategories, getEditorialConfig, getPublishedArticles } from '@/lib/a
 import CinematicHero from '@/components/CinematicHero';
 import FeaturedStory from '@/components/FeaturedStory';
 import ArticleCard from '@/components/ArticleCard';
+import StickyWhy from '@/components/StickyWhy';
+import TimeRail from '@/components/TimeRail';
 import { ArrowUpRight } from 'lucide-react';
 
 export default async function HomePage() {
@@ -71,6 +73,7 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+      <StickyWhy />
 
       {/* 5. MEET THE TEAM TEASER PORTAL (Teaser only! Directs cleanly to /about#curators) */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20">
@@ -109,8 +112,9 @@ export default async function HomePage() {
             &ldquo;We believe the most enduring buildings are rooted in place, shaped by natural light, and enriched by the honesty of raw materials.&rdquo;
           </p>
           <div className="watershedd-sub text-[10px] text-[#7A766F] pt-2">
-            ATELIER Journal · Spatial Dispatches
+            SASANA RUPA Journal · Spatial Dispatches
           </div>
+          <TimeRail />
         </div>
       </section>
 

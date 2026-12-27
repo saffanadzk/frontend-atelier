@@ -40,7 +40,7 @@ export default function CinematicHero() {
     <section
       className="relative w-full min-h-[660px] sm:min-h-[760px] lg:min-h-[860px] bg-[#161514] text-white overflow-hidden border-b border-[#2D2C2A] flex items-center"
       style={{ position: 'relative' }}
-      aria-label="ATELIER Architectural Hero Showcase"
+      aria-label="SASANA RUPA Architectural Hero Showcase"
     >
       {/* 1. CINEMATIC 3-SLIDE BACKGROUND SLIDER (Auto-transition, no UI controls) */}
       <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
@@ -91,18 +91,6 @@ export default function CinematicHero() {
           <p className="text-sm sm:text-base text-[#DCD9CE] font-light leading-relaxed max-w-lg pt-1">
             Exploring the spaces we inhabit, the object we create, and the ideas that shape the way we live.
           </p>
-
-          {/* Call to action link with long dash */}
-          <div className="pt-6">
-            <a
-              href="#featured-story"
-              className="inline-flex items-center space-x-3 text-white text-xs uppercase tracking-[0.28em] font-medium hover:text-[#C5A880] transition-colors group"
-            >
-              <span className="w-8 h-[1px] bg-white group-hover:w-12 transition-all" />
-              <span>Explore The Journal</span>
-              <span className="text-sm">→</span>
-            </a>
-          </div>
         </div>
 
         {/* Bottom Right: Clean Scroll Down indicator */}

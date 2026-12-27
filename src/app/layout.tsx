@@ -62,8 +62,8 @@ export default async function RootLayout({
   const config = await getEditorialConfig();
 
   return (
-    <html lang="en" className={`${serifFont.variable} ${sansFont.variable} scroll-smooth`}>
-      <body className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#151413] font-sans selection:bg-[#151413] selection:text-[#FBF9F5]">
+    <html lang="en" className={`${serifFont.variable} ${sansFont.variable} scroll-smooth`} suppressHydrationWarning>
+            <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#151413] font-sans selection:bg-[#151413] selection:text-[#FBF9F5]">
         <AuthProvider>
           <Header config={config} />
           <main className="flex-1">{children}</main>

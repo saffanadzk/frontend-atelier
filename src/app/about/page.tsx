@@ -61,7 +61,7 @@ export default async function AboutPage() {
         <div className="pt-4 flex flex-col items-center space-y-2 text-[#8F725A]">
           <span className="w-[1px] h-10 bg-[#8F725A]/40" />
           <span className="text-[10px] tracking-[0.35em] uppercase font-light">
-            ATELIER · EST. {config.founding_year}
+            SASANA RUPA · EST. {config.founding_year}
           </span>
         </div>
       </section>
@@ -237,7 +237,7 @@ export default async function AboutPage() {
               Curatorial Criteria
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#161514] font-normal tracking-tight">
-              The Three Lenses of ATELIER
+              The Three Lenses of SASANA RUPA 
             </h2>
             <p className="text-xs sm:text-sm text-[#7A766F] font-light">
               Every monograph, project critique, and visual essay is selected through three foundational principles.
