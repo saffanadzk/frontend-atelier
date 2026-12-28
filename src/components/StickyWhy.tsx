@@ -55,16 +55,28 @@ export default function StickyWhy() {
         </p>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          <div className="hidden lg:block">
-            <div className="sticky top-[15vh] mt-16 h-[70vh] overflow-hidden">
-              {items.map((item, i) => (
-                <img
-                  key={item.title}
-                  src={item.image}
-                  alt={item.title}
-                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
-                />
-              ))}
+                    <div className="hidden lg:block">
+            <div className="sticky top-[15vh] mt-16">
+              <div className="relative h-[65vh] p-2">
+                <span className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#7A766F]" />
+                <span className="absolute top-0 right-0 w-3 h-3 border-t border-r border-[#7A766F]" />
+                <span className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-[#7A766F]" />
+                <span className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#7A766F]" />
+                <div className="relative h-full overflow-hidden">
+                  {items.map((item, i) => (
+                    <img
+                      key={item.title}
+                      src={item.image}
+                      alt={item.title}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="flex justify-between mt-4 text-xs uppercase tracking-widest text-[#7A766F]">
+                <span>Reason 0{active + 1}</span>
+                <span className="font-serif italic normal-case tracking-normal text-sm">{items[active].title} / Sasana Rupa</span>
+              </div>
             </div>
           </div>
 

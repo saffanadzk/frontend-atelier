@@ -86,7 +86,7 @@ export default function CuratorsSection() {
 
         {/* Bottom Colophon */}
         <div className="pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[10px] uppercase tracking-[0.25em] text-[#8EA8A1]">
-          <span>ATELIER Curatorial Board</span>
+          <span>SASANA RUPA Curatorial Board</span>
           <span>Independent Architecture Journal</span>
         </div>
 

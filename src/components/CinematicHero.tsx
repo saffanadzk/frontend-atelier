@@ -77,7 +77,7 @@ export default function CinematicHero() {
         <div className="max-w-xl sm:max-w-2xl space-y-6 pt-8 sm:pt-12">
           {/* Kicker */}
           <span className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#E2DFD6] block font-light">
-            A Journal for the Modern World
+            A Citizen Journal for the Modern World
           </span>
 
           {/* Grand High-Contrast Serif Headline */}
@@ -89,7 +89,7 @@ export default function CinematicHero() {
 
           {/* Concise Subtitle Paragraph */}
           <p className="text-sm sm:text-base text-[#DCD9CE] font-light leading-relaxed max-w-lg pt-1">
-            Exploring the spaces we inhabit, the object we create, and the ideas that shape the way we live.
+            Exploring the spaces we inhabit, the objects we create, and the ideas that shape the way we live.
           </p>
         </div>
 

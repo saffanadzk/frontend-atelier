@@ -7,7 +7,7 @@ import { Compass, Sparkles, Feather, ArrowDown } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About the Journal & Curators — Spatial Philosophy & Architecture',
-  description: 'Learn about the editorial mission, curatorial board, and slower cadence behind ATELIER Journal.',
+  description: 'Learn about the editorial mission, curatorial board, and slower cadence behind SASANA RUPA Journal.',
 };
 
 export default async function AboutPage() {
@@ -198,7 +198,7 @@ export default async function AboutPage() {
                   Our journal explores the dialogue between mass and void: monolithic concrete residences carved into windswept cliffs, timber pavilions constructed with timeless interlocking joinery, and private interior sanctuaries where lime plasters breathe alongside unlacquered metals.
                 </p>
                 <p>
-                  By focusing on timeless materiality rather than ephemeral trends, ATELIER provides an enduring archival reference for architects, designers, and patrons who value spaces that age with grace and dignity.
+                  By focusing on timeless materiality rather than ephemeral trends, SASANA RUPA provides an enduring archival reference for architects, designers, and patrons who value spaces that age with grace and dignity.
                 </p>
               </div>
 
@@ -291,7 +291,7 @@ export default async function AboutPage() {
                   Choreography of Light
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5C5852] font-light leading-relaxed">
-                  Spaces that prioritize acoustic calm, reflecting pools, and subtle interplay of morning sun and evening shadow over ostentatious decoration.
+                  Spaces shaped by the quiet interplay of morning sun and evening shadow, whether in a courtyard, a classroom or a narrow alley.
                 </p>
               </div>
             </div>
@@ -344,7 +344,7 @@ export default async function AboutPage() {
             Curatorial Desks
           </span>
           <p className="text-[#5C5852] font-light leading-relaxed">
-            ATELIER Journal Editorial Desks<br />
+            SASANA RUPA Journal Editorial Desks<br />
             Published between London, Zurich & Kyoto.<br />
             Distributed digitally worldwide.
           </p>

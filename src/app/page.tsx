@@ -5,6 +5,9 @@ import CinematicHero from '@/components/CinematicHero';
 import FeaturedStory from '@/components/FeaturedStory';
 import ArticleCard from '@/components/ArticleCard';
 import StickyWhy from '@/components/StickyWhy';
+import PricingSection from '@/components/PricingSection';
+import ProcessSection from '@/components/ProcessSection';
+import RightsSection from '@/components/RightsSection';
 import TimeRail from '@/components/TimeRail';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -101,9 +104,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
+      <PricingSection />
+      <ProcessSection />
+      <RightsSection />
       {/* 6. CURATORIAL STATEMENT (Single Clean Quote on Linen) */}
-      <section className="bg-[#ECEAE2] py-20 md:py-28 border-t border-b border-[#DCD9CE]">
+      <section id="curatorial" className="bg-[#ECEAE2] py-20 md:py-28 border-t border-b border-[#DCD9CE]">
         <div className="max-w-4xl mx-auto px-6 text-center space-y-6">
           <span className="watershedd-sub text-[#8F725A]">
             Curatorial Statement

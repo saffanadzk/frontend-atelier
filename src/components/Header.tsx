@@ -249,7 +249,18 @@ export default function Header({ config }: HeaderProps) {
                     pathname === '/about' ? 'italic' : ''
                   }`}
                 >
-                  <span>About & Curators</span>
+                  <span>About</span>
+                  <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+
+                <Link
+                  href="/pricing"
+                  onClick={() => setMenuOpen(false)}
+                  className={`font-serif text-3xl sm:text-4xl text-[#161514] hover:text-[#8F725A] transition-colors flex items-center justify-between group ${
+                    pathname === '/pricing' ? 'italic' : ''
+                  }`}
+                >
+                  <span>Pricing</span>
                   <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </nav>

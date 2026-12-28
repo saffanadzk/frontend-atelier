@@ -158,3 +158,110 @@ a {
   font-weight: 500;
   color: #161514;
 }
+
+main section { transition: background-color 0.8s ease; }
+
+html[data-phase='Golden'] main section { background-color: #f3e5c8 !important; }
+html[data-phase='Sunset'] main section { background-color: #eee0d0 !important; }
+html[data-phase='Blue'] main section { background-color: #2f3d5a !important; }
+html[data-phase='Dusk'] main section { background-color: #252a36 !important; }
+html[data-phase='Night'] main section { background-color: #222633 !important; }
+
+html:is([data-phase='Blue'], [data-phase='Dusk'], [data-phase='Night']) main section :is(h1, h2, h3, p, span, li, a, em, button) {
+  color: #ece7dc !important;
+}
+html:is([data-phase='Blue'], [data-phase='Dusk'], [data-phase='Night']) main section div {
+  background-color: transparent;
+}
+
+/* isi celah antar bagian */
+main { transition: background-color 0.8s ease; }
+html[data-phase='Golden'] main { background-color: #f3e5c8; }
+html[data-phase='Sunset'] main { background-color: #eee0d0; }
+html[data-phase='Blue'] main { background-color: #2f3d5a; }
+html[data-phase='Dusk'] main { background-color: #252a36; }
+html[data-phase='Night'] main { background-color: #222633; }
+
+/* garis waktu saat gelap */
+html:is([data-phase='Blue'], [data-phase='Dusk'], [data-phase='Night']) .time-rail {
+  background-color: #1b202b !important;
+}
+html:is([data-phase='Blue'], [data-phase='Dusk'], [data-phase='Night']) .time-rail :is(p, span, div) {
+  color: #c9c5bc !important;
+}
+html:is([data-phase='Blue'], [data-phase='Dusk'], [data-phase='Night']) .time-rail .font-bold,
+html:is([data-phase='Blue'], [data-phase='Dusk'], [data-phase='Night']) .time-rail .font-bold span {
+  color: #e3c27a !important;
+}
+
+footer { margin-top: 0 !important; }
+
+/* night di kutipan: lebih pekat dari dusk, masih lebih terang dari footer */
+html[data-phase='Night'] main,
+html[data-phase='Night'] main section { background-color: #1c1f2b !important; }
+
+/* hilangkan garis di sekitar kutipan dan footer */
+#curatorial { border: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.25) !important; }
+footer { border-top: 0 !important; }
+
+/* variasi warna tulisan dari Pricing sampai footer */
+
+/* isi paragraf: abu lembut */
+#rights p { color: #aeb0b8 !important; }
+#process li, #rights li { color: #d3cec3 !important; }
+
+/* judul, subjudul, harga, kutipan: krem terang */
+#process :is(h2, h3, p.font-serif),
+#rights :is(h2, h3, p.font-serif),
+#curatorial p.font-serif { color: #f4efe4 !important; }
+
+
+/* aksen: emas terang */
+#process :is(em, p.italic),
+#rights :is(em, summary span), #curatorial em { color: #e3c27a !important; }
+
+#curatorial div.watershedd-sub { color: #e7bf7f !important; }
+
+/* footer */
+footer :is(p, li) { color: #9d998f !important; }
+footer a { color: #d3cec3 !important; }
+footer a:hover { color: #e3c27a !important; }
+
+
+/* garis pricing: putih, jadi kekuningan saat disentuh */
+#pricing div.md\:grid-cols-3 {
+  border-top: 2px solid #ffffff !important;
+  transition: border-color 0.3s ease;
+}
+#pricing div.md\:grid-cols-3:hover {
+  border-top-color: #b1a68f !important;
+}
+
+#pricing div.p-6 p:first-child { color: #e3c27a !important; }
+
+/* garis dan kotak catatan */
+#process div.relative { border-top: 0 !important; }
+#process div.relative::before {
+  content: "";
+  position: absolute;
+  top: -0.5px;
+  left: 8px;   /* mulai setelah bulatan */
+  right: 0;
+  height: 1px;
+  background: rgba(227, 194, 122, 0.6);
+}
+@media (min-width: 1024px) {
+  #process div.relative:not(:last-child)::before { right: -2rem; } /* sambung ke bulatan berikutnya */
+}
+
+#pricing div.p-6 {
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* garis abu di Rights dan catatan Pricing */
+#rights details,
+#rights li,
+#pricing div.border-t:not(.md\:grid-cols-3) {
+  border-color: rgba(200, 200, 205, 0.3) !important;
+}

@@ -18,13 +18,28 @@ export default function TimeRail() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+        const onScroll = () => {
       const section = document.getElementById('featured-story');
       if (!section) return;
-      const start = section.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2;
+      const y = window.scrollY;
+      const half = window.innerHeight / 2;
       const end = document.documentElement.scrollHeight - window.innerHeight;
-      setShow(window.scrollY >= start);
-      setP(Math.min(1, Math.max(0, (window.scrollY - start) / (end - start))));
+      const topOf = (el: Element) => el.getBoundingClientRect().top + y;
+
+      const start = topOf(section) - half;
+      const process = document.getElementById('process');
+      const quote = document.getElementById('curatorial');
+      const night = quote ? Math.min(end, topOf(quote) - half) : end;
+      const dusk = process ? topOf(process) - half : start + (night - start) * 0.86;
+
+      let value = 1;
+      if (y < dusk) value = ((y - start) / (dusk - start)) * 0.86;
+      else if (y < night) value = 0.86 + ((y - dusk) / (night - dusk)) * 0.13;
+      setP(Math.min(1, Math.max(0, value)));
+
+      const footer = document.querySelector('footer');
+      const nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight * 0.75 : false;
+      setShow(y >= start && !nearFooter);
     };
     onScroll();
     window.addEventListener('scroll', onScroll);
@@ -38,6 +53,12 @@ export default function TimeRail() {
   const next = marks.findIndex((m) => m.at > p);
   const current = next === -1 ? marks.length - 1 : next - 1;
   const a = marks[current];
+    useEffect(() => {
+    document.documentElement.dataset.phase = a.name;
+    return () => {
+      delete document.documentElement.dataset.phase;
+    };
+  }, [a.name]);
   const b = marks[current + 1] ?? a;
   const part = b === a ? 0 : (p - a.at) / (b.at - a.at);
   const min = Math.round(toMin(a.time) + part * (toMin(b.time) - toMin(a.time)));
@@ -45,7 +66,7 @@ export default function TimeRail() {
 
   return (
     <aside
-      className={`hidden lg:block fixed !m-0 left-3 top-1/2 -translate-y-1/2 z-30 bg-[#F5EFE3]/95 px-2 py-4 w-24 text-[9px] uppercase tracking-widest pointer-events-none transition-opacity duration-500 ${
+      className={`time-rail hidden lg:block fixed !m-0 left-3 top-1/2 -translate-y-1/2 z-30 bg-[#F5EFE3]/95 px-2 py-4 w-24 text-[9px] uppercase tracking-widest pointer-events-none transition-opacity duration-500 ${
         show ? 'opacity-100' : 'opacity-0'
       }`}
     >
